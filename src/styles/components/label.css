@@ -1,0 +1,14 @@
+/* Small label that categorises content: one container colour per role. */
+.m3-label {
+  display: inline-flex;
+  width: fit-content;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.m3-label--secondary { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.m3-label--tertiary { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }

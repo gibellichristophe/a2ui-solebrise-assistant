@@ -1,0 +1,16 @@
+/* Message: Material has no inline message, so this one uses its container roles. */
+.m3-message {
+  --container: var(--md-sys-color-secondary-container);
+  --content: var(--md-sys-color-on-secondary-container);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--container);
+  color: var(--content);
+}
+.m3-message svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
+.m3-message--success { --container: var(--md-sys-color-success-container); --content: var(--md-sys-color-on-success-container); }
+.m3-message--warning { --container: var(--md-sys-color-warning-container); --content: var(--md-sys-color-on-warning-container); }
+.m3-message--danger { --container: var(--md-sys-color-error-container); --content: var(--md-sys-color-on-error-container); }

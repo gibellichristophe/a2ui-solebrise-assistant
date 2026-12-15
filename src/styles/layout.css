@@ -1,0 +1,150 @@
+/* Layout shared by the chat and the site: logo, stacks, grids, key figures, heroes, chat. */
+
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--md-sys-color-on-surface);
+  font: 700 24px/32px var(--font-display);
+  letter-spacing: -0.02em;
+}
+.app-logo svg { flex: none; width: 32px; height: 32px; }
+.app-logo__sun { fill: #ffb94e; }
+.app-logo__breeze { fill: none; stroke: var(--md-sys-color-primary); stroke-width: 3; stroke-linecap: round; }
+
+/* A2UI wraps each component in a host element with display: contents. */
+.app-surface,
+.app-slot { min-width: 0; }
+
+.app-stack { display: flex; flex-direction: column; }
+.app-stack--small { gap: var(--space-8); }
+.app-stack--medium { gap: var(--space-16); }
+.app-stack--large { gap: var(--space-32); }
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-16);
+}
+.app-grid > .app-slot { display: grid; }
+
+.app-caption { color: var(--md-sys-color-on-surface-variant); }
+
+.app-key-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.app-key-figure__value {
+  color: var(--md-sys-color-primary);
+  font: 700 clamp(36px, 4vw, 48px)/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Hero: a block in its own colour scheme, with a large sun drawn tone on tone. */
+.app-hero {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-96) var(--space-40);
+  border-radius: var(--md-sys-shape-corner-extra-extra-large);
+  overflow: hidden;
+}
+.app-hero__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-24);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.app-hero__content > h1 { max-width: 18ch; }
+.app-hero__lead { max-width: 60ch; }
+.app-hero__eyebrow { color: var(--md-sys-color-on-surface-variant); }
+.app-hero__sun {
+  position: absolute;
+  z-index: -1;
+  right: -140px;
+  bottom: -260px;
+  width: 620px;
+  height: 620px;
+  fill: var(--md-sys-color-surface-container-highest);
+}
+.app-hero__split {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  align-items: center;
+  gap: var(--space-40);
+}
+.app-hero__text { display: grid; gap: var(--space-24); }
+.app-hero__figure { justify-self: stretch; padding: var(--space-32); }
+
+/* Chat */
+.app-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: 960px;
+  margin-inline: auto;
+}
+.app-chat__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  background: var(--md-sys-color-surface);
+}
+.app-chat__header .m3-segmented { margin-inline-start: auto; }
+.app-chat__thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  padding: var(--space-24);
+}
+.app-chat__composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
+}
+.app-chat__composer .m3-text-field { background: var(--md-sys-color-surface); }
+.app-bubble {
+  align-self: flex-end;
+  max-width: min(80%, 560px);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.app-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* Read by screen readers, not shown. */
+.app-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .app-hero { padding: var(--space-64) var(--space-24); border-radius: var(--md-sys-shape-corner-extra-large); }
+  .app-hero__split { grid-template-columns: 1fr; }
+  .app-hero__sun { right: -160px; bottom: -260px; width: 440px; height: 440px; }
+  .app-chat__thread { padding: var(--space-16); }
+  .app-chat__header,
+  .app-chat__composer { gap: var(--space-8); padding-inline: var(--space-16); }
+  .app-chat__header { flex-wrap: wrap; }
+}

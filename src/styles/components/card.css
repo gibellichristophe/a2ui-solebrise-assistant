@@ -1,0 +1,37 @@
+/* Filled card. Its action covers the whole card, so the card is one large target. */
+.m3-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  height: 100%;
+  padding: var(--space-24);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  transition: background-color var(--md-sys-motion-standard);
+}
+.m3-card:has(.m3-card__action:hover) { background: var(--md-sys-color-surface-container-highest); }
+.m3-card .m3-label { margin-bottom: var(--space-8); }
+/* Long French words ("autoconsommation") must not overflow a narrow card. */
+.m3-card__title { overflow-wrap: anywhere; hyphens: auto; }
+.m3-card__text { color: var(--md-sys-color-on-surface-variant); }
+.m3-card__action {
+  margin-top: auto;
+  padding: var(--space-12) 0 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+}
+.m3-card__action::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.m3-card__action:focus-visible { outline: none; }
+.m3-card__action:focus-visible::after {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}

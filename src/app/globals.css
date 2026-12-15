@@ -1,0 +1,12 @@
+/* The only CSS entry: Material 3 tokens, foundations and components, then the layout (app-). */
+@import '../styles/tokens.css';
+@import '../styles/foundations.css';
+@import '../styles/components/button.css';
+@import '../styles/components/card.css';
+@import '../styles/components/label.css';
+@import '../styles/components/link.css';
+@import '../styles/components/message.css';
+@import '../styles/components/tabs.css';
+@import '../styles/components/text-field.css';
+@import '../styles/layout.css';
+@import '../styles/site.css';

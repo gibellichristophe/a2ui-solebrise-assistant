@@ -1,0 +1,84 @@
+/* Material 3 foundations: appearance, schemes, surfaces, type scale, shape, spacing and motion.
+   Colours come from tokens.css only. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-text: 'Figtree Variable', system-ui, sans-serif;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  --md-sys-motion-standard: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: 400 16px/24px var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+/* A block that takes another colour scheme: every role inside it changes. */
+[data-scheme] {
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Material's tonal elevation: a higher container, not a shadow. */
+[data-surface='container-low'] { background: var(--md-sys-color-surface-container-low); }
+[data-surface='container'] { background: var(--md-sys-color-surface-container); }
+[data-surface='container-high'] { background: var(--md-sys-color-surface-container-high); }
+
+/* Type scale */
+.m3-display-large,
+.m3-display-medium,
+.m3-headline-medium,
+.m3-headline-small {
+  font-family: var(--font-display);
+  font-weight: 650;
+  text-wrap: balance;
+}
+.m3-display-large { font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
+.m3-display-medium { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.015em; }
+.m3-headline-medium { font-size: 28px; line-height: 36px; }
+.m3-headline-small { font-size: 24px; line-height: 32px; }
+.m3-title-large { font-size: 22px; line-height: 30px; }
+.m3-title-medium { font-size: 18px; line-height: 24px; font-weight: 650; }
+.m3-body-large { font-size: 16px; line-height: 24px; }
+.m3-body-medium { font-size: 14px; line-height: 20px; }
+.m3-body-small { font-size: 12px; line-height: 16px; }
+.m3-label-large { font-size: 14px; line-height: 20px; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

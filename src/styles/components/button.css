@@ -1,0 +1,56 @@
+/* Buttons and suggestion chips. The hover and pressed states are Material state layers:
+   the content colour laid over the container at 8 % and 12 %. */
+.m3-button,
+.m3-chip {
+  --container: var(--md-sys-color-primary);
+  --content: var(--md-sys-color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: var(--container);
+  color: var(--content);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-standard), border-radius var(--md-sys-motion-standard);
+}
+.m3-button {
+  min-height: 44px;
+  padding: var(--space-8) var(--space-24);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.m3-button:hover,
+.m3-chip:hover { background: color-mix(in srgb, var(--content) 8%, var(--container)); }
+.m3-button:active,
+.m3-chip:active { background: color-mix(in srgb, var(--content) 12%, var(--container)); }
+/* Material 3 Expressive: the corners tighten while the button is pressed. */
+.m3-button:active { border-radius: var(--md-sys-shape-corner-medium); }
+.m3-button:disabled {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  cursor: not-allowed;
+}
+
+.m3-button--tonal {
+  --container: var(--md-sys-color-secondary-container);
+  --content: var(--md-sys-color-on-secondary-container);
+}
+.m3-button--medium {
+  min-height: 56px;
+  padding-inline: var(--space-32);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.m3-chip {
+  --container: transparent;
+  --content: var(--md-sys-color-on-surface);
+  min-height: 40px;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+}

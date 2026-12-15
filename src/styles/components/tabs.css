@@ -1,0 +1,66 @@
+/* Primary tabs: a rule under the list, and an indicator under the selected tab. */
+.m3-tabs { display: flex; flex-direction: column; gap: var(--space-24); }
+.m3-tabs__list {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.m3-tab {
+  position: relative;
+  min-height: 48px;
+  padding: var(--space-12) var(--space-24);
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-standard);
+}
+.m3-tab:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
+.m3-tab:focus-visible { outline-offset: -3px; }
+.m3-tab[aria-selected='true'] { color: var(--md-sys-color-primary); }
+.m3-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--space-24) 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: currentColor;
+}
+
+/* Segmented buttons: one choice among two or three. */
+.m3-segmented {
+  display: inline-flex;
+  padding: var(--space-4);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+}
+.m3-segmented__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 36px;
+  padding: var(--space-4) var(--space-12);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+.m3-segmented__option:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
+.m3-segmented__option[aria-checked='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.m3-segmented__option svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Icons alone on small screens: each option keeps its accessible name. */
+@media (max-width: 767px) {
+  .m3-segmented__label { display: none; }
+}
